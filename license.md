@@ -46,4 +46,4 @@ The standard license line carried by every episode is:
    material with its own license, that material keeps its own terms and is
    credited in the episode’s show notes.
 
-Questions about reuse: [nathan.gibson@neighbor-abraham.example](mailto:nathan.gibson@neighbor-abraham.example).
+Questions about reuse: [neighbor@neighborabraham.com](mailto:neighbor@neighborabraham.com).

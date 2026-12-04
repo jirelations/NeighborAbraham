@@ -4,10 +4,18 @@ layout: default
 
 <article class="episode">
   {%- assign cover = page.artwork | default: page.image | default: '/assets/img/cover-dark.svg' -%}
+  {%- if page.duration -%}
+    {%- assign dparts = page.duration | split: ":" -%}
+    {%- if dparts.size == 3 -%}
+      {%- assign dmin = dparts[0] | times: 60 | plus: dparts[1] -%}
+    {%- else -%}
+      {%- assign dmin = dparts[0] -%}
+    {%- endif -%}
+  {%- endif -%}
   <header class="episode-header">
     <img class="episode-cover" src="{% if cover contains 'http' %}{{ cover }}{% else %}{{ cover | relative_url }}{% endif %}" alt="Cover art: {{ page.title | escape }}">
     <div>
-      <p class="episode-meta">{% if page.season and page.episode %}S{{ page.season }}E{{ page.episode }} · {% endif %}{{ page.date | date: "%B %-d, %Y" }}{% if page.duration %} · {{ page.duration }}{% endif %}</p>
+      <p class="episode-meta">{% if page.season and page.episode %}S{{ page.season }}E{{ page.episode }} · {% endif %}{{ page.date | date: "%B %-d, %Y" }}{% if page.duration %} · {{ dmin }} min{% endif %}</p>
       <h1>{{ page.title }}</h1>
       {% if page.subtitle %}<p class="lede">{{ page.subtitle }}</p>{% endif %}
     </div>

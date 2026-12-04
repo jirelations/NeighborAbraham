@@ -7,14 +7,17 @@ to verify the homepage design after implementation. The design follows
 | File | What it shows |
 |---|---|
 | `home-desktop.png` | Homepage, hero → floating latest-episode card → subscribe pills, 1200 px |
-| `home-grid.png` | Episode grid, 3 columns, 5 remaining episodes |
-| `home-mobile.png` | Homepage at 390 px |
+| `home-seasons.png` | Season blocks with large headers on coloured backgrounds + episode grids |
+| `home-seasons-mobile.png` | Season block at 390 px |
 | `episode-page.png` | Episode page: navbar, cover + title header, native player |
 | `about-page.png` | About page re-skinned in the same chrome |
 
 `home-empty-state.png` is the **real build with zero episodes** (current state
 of the site): the floating card is replaced by a "Season 1 is in production"
 note, and the hero play button is omitted because there is no audio yet.
+Season blocks are data-driven from `_data/seasons.yml`; Season 1 is
+"When talk saves lives" (`tone: blue`). The orange block in the screenshot is
+a fixture-only Season 2 used to prove grouping and alternating colours.
 
 ## How these were produced
 

@@ -3,7 +3,11 @@
 # These are the RHS values that are identical for every feed item.
 
 title: "Neighbor Abraham"
-link: "https://nathangibson.github.io/neighbor-abraham/"
+podcast_guid: "9caa130e-6ff8-4412-bb23-857eac47efb2"
+link: "https://jirelations.github.io/NeighborAbraham/"
+hosts:
+  - "Nathan P. Gibson"
+  - "Marie"
 description: >
   Practitioners break the taboo of asking neighbors about religion. An interview
   podcast about the people whose daily job is deciphering tensions and encounters
@@ -14,7 +18,7 @@ language: "en"
 itunes_author: "Nathan P. Gibson and Marie"
 itunes_owner:
   name: "Nathan P. Gibson"
-  email: "nathan.gibson@neighbor-abraham.example"   # REPLACE: real contact email
+  email: "neighbor@neighborabraham.com"
 itunes_image:
   href: "https://archive.org/download/neighbor-abraham-cover/cover-3000.jpg"
 itunes_category:

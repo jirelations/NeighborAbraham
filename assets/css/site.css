@@ -327,6 +327,41 @@ a.pill-footer-outline:hover { background: #fff; color: var(--na-blue); }
   margin-bottom: 0;
 }
 
+/* ---------- Season blocks ---------- */
+
+.season-block {
+  border-radius: 22px;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  margin-bottom: 2.5rem;
+  color: #fff;
+}
+.season-tone-blue {
+  background: linear-gradient(135deg, var(--na-blue) 0%, var(--na-hero-grad) 100%);
+}
+.season-tone-accent {
+  background: linear-gradient(135deg, var(--na-accent-dark) 0%, var(--na-accent) 100%);
+}
+.season-header { margin-bottom: 1.75rem; }
+.season-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 0.4rem;
+}
+.season-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+.season-meta {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+  margin: 0;
+}
+.season-block .episode-card { box-shadow: 0 10px 30px rgba(14, 22, 51, 0.28); }
+
 /* ---------- General ---------- */
 
 .clamp-2 {

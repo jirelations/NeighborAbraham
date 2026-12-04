@@ -37,7 +37,7 @@ social channels. Listen at your own pace — the archive is the product.
 ## Contact
 
 Questions, corrections, or a suggestion for a guest? Write to
-[nathan.gibson@neighbor-abraham.example](mailto:nathan.gibson@neighbor-abraham.example).
+[neighbor@neighborabraham.com](mailto:neighbor@neighborabraham.com).
 Please use the license page if you are adapting an episode and want to credit it
 correctly.
 

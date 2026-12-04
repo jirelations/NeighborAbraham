@@ -49,21 +49,11 @@ jobs:
           xmllint --noout _site/feed.xml
           echo "feed.xml is well-formed."
 
-      - name: Assert podcast namespace required tags are present
+      - name: Validate every required Apple / Podcasting 2.0 feed field
         run: |
-          # Required per episode-metadata-spec / podcast-index namespace.
-          REQUIRED=( "itunes:author"
-                     "itunes:summary"
-                     "itunes:image"
-                     "itunes:category"
-                     "podcast:transcript"
-                     "podcast:chapters"
-                     "podcast:license"
-                     "creativeCommons:license" )
-          for tag in "${REQUIRED[@]}"; do
-            grep -q "<$tag" _site/feed.xml || { echo "FAIL: feed missing <$tag>"; exit 1; }
-          done
-          echo "Podcast namespace tags present."
+          # Checks channel + per-item fields, and ensures conditional tags
+          # (podcast:transcript, podcast:chapters) are never emitted empty.
+          python3 tools/check_feed.py _site/feed.xml
 
       - name: Check artwork exists and is referenced
         run: |

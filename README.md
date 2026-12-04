@@ -6,8 +6,8 @@ Everything else (RSS, Archive.org, social) points at this repo.
 **Show:** We help you break the taboo of asking your neighbor about their religion.
 **Charter:** Non-commercial, open access, CC BY 4.0.
 
-- Live site: https://nathangibson.github.io/neighbor-abraham/
-- RSS feed: https://nathangibson.github.io/neighbor-abraham/feed.xml
+- Live site (staging): https://jirelations.github.io/NeighborAbraham/ — canonical domain neighborabraham.com not set up yet
+- RSS feed: https://jirelations.github.io/NeighborAbraham/feed.xml
 - Audio: hosted on the Internet Archive (never committed to this repo)
 
 ## Repo layout

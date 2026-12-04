@@ -57,8 +57,9 @@ gh secret set BS_APP_PASSWORD   # type or paste the app password when prompted
 
 ## 4. Set the real contact email
 
-Open `_data/channel.yml` and replace the two
-`nathan.gibson@neighbor-abraham.example` placeholders with the real inbox.
+The owner/contact address is set to `neighbor@neighborabraham.com` in
+`_data/channel.yml`, `about.md`, and `license.md`; change it in those three
+places if the inbox changes.
 
 ## 5. Add your cover art
 
@@ -75,7 +76,7 @@ git add -A && git commit -m "Configure channel metadata and artwork" && git push
 
 1. The `validate` Action builds the site and checks the feed — it must go green.
 2. Open the site and confirm the homepage, About, License, and empty feed render.
-3. Confirm `https://nathangibson.github.io/neighbor-abraham/feed.xml` opens.
+3. Confirm `https://jirelations.github.io/NeighborAbraham/feed.xml` opens.
 
 ## 7. Toolchain (separate card)
 

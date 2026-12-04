@@ -19,9 +19,12 @@ let a broken episode merge.
    Keep all other lines exactly as they are.
 
 3. **Set the page fields that the feed needs.**
-   Confirm `slug`, `guid`, `title`, `subtitle`, `date`, `duration`, `audio_url`,
-   `transcript_url`, `artwork`, `guest`, `chapters`, `credits`, and `license`
-   are all present and non-empty.
+   Confirm `slug`, `guid`, `podcast_guid`, `title`, `subtitle`, `date`,
+   `duration`, `audio_url`, `transcript_url`, `artwork`, `guest`, `chapters`,
+   `credits`, and `license` are all present and non-empty. `duration` is
+   `HH:MM:SS` (Apple's format). If `podcast_guid` is missing, mint one:
+   `python3 tools/mint_podcast_guid.py _episodes/<new-slug>.md` (never change
+   an existing one — it is the episode's Podcasting 2.0 identity).
 
 4. **Add the guest bio and "what this is about".** In the body, fill
    `what_this_is:` (2–3 sentences) and `guest_bio:` from the episode brief.
@@ -34,6 +37,8 @@ let a broken episode merge.
 6. **Build and validate locally.**
    `bundle exec jekyll build`
    `xmllint --noout _site/feed.xml`
+   `python3 tools/check_feed.py _site/feed.xml`
+   `python3 tools/mint_podcast_guid.py --check`
 
 7. **Commit and push.**
    `git add _episodes/ assets/ _data/ feed.xml`

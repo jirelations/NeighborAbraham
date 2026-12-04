@@ -1,8 +1,9 @@
 ---
-# feed.xml is a Jekyll Liquid template. The front matter block (this `---`) is
-# required so Jekyll renders the Liquid below instead of copying the file
-# verbatim. Channel fields come from _data/channel.yml; items come from every
-# _episodes/*.md through the `episodes` collection.
+# feed.xml is a Jekyll Liquid template — there is no Python feed generator.
+# The front matter block (this `---`) is required so Jekyll renders the Liquid
+# below instead of copying the file verbatim. Channel fields come from
+# _data/channel.yml; items come from every _episodes/*.md through the
+# `episodes` collection. Per-item markup lives in _includes/feed-item.xml.
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
@@ -22,6 +23,7 @@
     <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>Jekyll / Neighbor Abraham</generator>
+    <itunes:title>{{ site.data.channel.title | xml_escape }}</itunes:title>
     <itunes:author>{{ site.data.channel.itunes_author | xml_escape }}</itunes:author>
     <itunes:summary>{{ site.data.channel.description | xml_escape }}</itunes:summary>
     <itunes:subtitle>{{ site.data.channel.description | strip_html | truncate: 200 | xml_escape }}</itunes:subtitle>
@@ -30,11 +32,15 @@
       <itunes:email>{{ site.data.channel.itunes_owner.email }}</itunes:email>
     </itunes:owner>
     <itunes:image href="{{ site.data.channel.itunes_image.href }}"/>
-    <itunes:category text="{{ site.data.channel.itunes_category.text | xml_escape }}"/>
+    <itunes:category text="{{ site.data.channel.itunes_category.text | xml_escape }}">
+      {%- if site.data.channel.itunes_category.subcategory %}
+      <itunes:category text="{{ site.data.channel.itunes_category.subcategory | xml_escape }}"/>
+      {%- endif %}
+    </itunes:category>
     <itunes:explicit>{{ site.data.channel.itunes_explicit | default: false }}</itunes:explicit>
     <itunes:type>{{ site.data.channel.itunes_type | xml_escape }}</itunes:type>
     <creativeCommons:license>{{ site.data.channel.creativecommons_license }}</creativeCommons:license>
-    <podcast:guid>{{ site.data.channel.title | slugify }}</podcast:guid>
+    <podcast:guid>{{ site.data.channel.podcast_guid }}</podcast:guid>
     <image>
       <url>{{ site.data.channel.itunes_image.href }}</url>
       <title>{{ site.data.channel.title | xml_escape }}</title>
@@ -43,34 +49,7 @@
 
 {% assign episodes = site.episodes | sort: 'date' %}
 {% for ep in episodes %}
-    <item>
-      <title>{{ ep.title | xml_escape }}</title>
-      <link>{{ ep.url | absolute_url }}</link>
-      <guid isPermaLink="false">{{ ep.guid }}</guid>
-      <pubDate>{{ ep.date | date_to_rfc822 }}</pubDate>
-      <description>{{ ep.subtitle | xml_escape }}</description>
-      <content:encoded>{{ ep.summary | markdownify | strip_html | xml_escape }}</content:encoded>
-      <enclosure url="{{ ep.audio_url }}" length="{{ ep.audio_bytes }}" type="{{ ep.audio_mime | default: 'audio/mpeg' }}"/>
-      <itunes:title>{{ ep.title | xml_escape }}</itunes:title>
-      <itunes:subtitle>{{ ep.subtitle | xml_escape }}</itunes:subtitle>
-      <itunes:summary>{{ ep.summary | xml_escape }}</itunes:summary>
-      <itunes:duration>{{ ep.duration | xml_escape }}</itunes:duration>
-      <itunes:episodeType>{{ ep.episode_type | default: 'full' | xml_escape }}</itunes:episodeType>
-      <itunes:explicit>{{ ep.explicit | default: false }}</itunes:explicit>
-      <itunes:image href="{{ ep.artwork }}"/>
-      <itunes:season>{{ ep.season | xml_escape }}</itunes:season>
-      <itunes:episode>{{ ep.episode | xml_escape }}</itunes:episode>
-      <podcast:season>{{ ep.season | xml_escape }}</podcast:season>
-      <podcast:episode>{{ ep.episode | xml_escape }}</podcast:episode>
-      <podcast:guid>{{ ep.guid }}</podcast:guid>
-      <podcast:transcript url="{{ ep.transcript_url }}" type="text/vtt"/>
-      <podcast:chapters url="{{ ep.chapters_url }}" type="application/json"/>
-      <podcast:license>{{ site.data.channel.creativecommons_license }}</podcast:license>
-      <podcast:person role="host">{{ site.data.channel.itunes_author | xml_escape }}</podcast:person>
-{% if ep.guest_name and ep.guest_name != "" %}
-      <podcast:person role="guest">{{ ep.guest_name | xml_escape }}</podcast:person>
-{% endif %}
-    </item>
+    {% include feed-item.xml ep=ep %}
 {% endfor %}
   </channel>
 </rss>
