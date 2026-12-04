@@ -1,0 +1,425 @@
+/* ============================================================
+   Neighbor Abraham — site styles (Layout A: Hero Overlay)
+   Built on Bootstrap 5.3 (vendored). Palette per brand bible:
+   deep blue/black + one warm accent.
+   ============================================================ */
+
+:root {
+  --na-blue: #16234d;
+  --na-hero: #0e1633;
+  --na-hero-grad: #1c2c5e;
+  --na-accent: #e8862e;
+  --na-accent-dark: #c86a1d;
+  --na-frame: #22345f;
+  --na-ink: #1c2333;
+  --na-muted: #8a93a6;
+  --na-hero-text-muted: #c9d2e8;
+  --na-border: #e6e9f0;
+  --na-card-shadow: 0 14px 40px rgba(14, 22, 51, 0.35);
+  --na-card-shadow-hover: 0 12px 28px rgba(14, 22, 51, 0.18);
+}
+
+/* ---------- Base ---------- */
+
+body {
+  color: var(--na-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+a { color: var(--na-accent-dark); }
+a:hover { color: var(--na-accent); }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--na-hero) 0%, var(--na-hero-grad) 100%);
+  color: #fff;
+  padding: 1rem 0 4.5rem;
+}
+
+.hero-art {
+  position: absolute;
+  right: 5%;
+  top: 52%;
+  transform: translateY(-50%);
+  width: clamp(170px, 24vw, 280px);
+  pointer-events: none;
+  opacity: 0.95;
+}
+@media (max-width: 991.98px) {
+  .hero-art { display: none; }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  text-decoration: none;
+}
+.brand:hover { color: #fff; }
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--na-accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+.nav-link-light {
+  color: var(--na-hero-text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nav-link-light:hover { color: #fff; }
+
+.hero-inner {
+  max-width: 760px;
+  margin: 4.5rem auto 0;
+  text-align: center;
+}
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  color: var(--na-hero-text-muted);
+  margin-bottom: 1rem;
+}
+.hero-title {
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+.hero-tagline {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--na-hero-text-muted);
+  max-width: 34em;
+  margin: 0 auto 2.2rem;
+}
+
+.btn-play-hero {
+  width: 108px;
+  height: 108px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--na-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(232, 134, 46, 0.45);
+  transition: transform 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+}
+.btn-play-hero:hover {
+  background: var(--na-accent-dark);
+  transform: scale(1.05);
+}
+.play-triangle {
+  width: 0;
+  height: 0;
+  border-left: 24px solid #fff;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  margin-left: 8px;
+}
+.play-triangle-sm {
+  width: 0;
+  height: 0;
+  border-left: 12px solid #fff;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  margin-left: 4px;
+}
+.hero-play-caption {
+  margin-top: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--na-hero-text-muted);
+}
+
+/* Navbar on non-home pages (episode, about, license) */
+.site-header-bar {
+  background: var(--na-blue);
+  color: #fff;
+  padding: 0.6rem 1rem;
+}
+.site-header-bar .brand-name { color: #fff; }
+
+/* ---------- Floating latest-episode card ---------- */
+
+.latest-card {
+  background: #fff;
+  border: 1px solid var(--na-border);
+  border-radius: 18px;
+  box-shadow: var(--na-card-shadow);
+  /* Slight float over the hero bottom edge — big enough to read as an overlay,
+     small enough that the card's content is never covered by the hero. */
+  /* The hero is position:relative and would otherwise paint OVER this static
+     block (positioned elements render above in-flow content), hiding the top
+     of the card. Lift the card into its own layer so the whole player is
+     visible on top of the header, shadow included (Layout A: hero overlay). */
+  position: relative;
+  z-index: 2;
+  margin-top: -28px;
+}
+.latest-card-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--na-ink);
+  text-decoration: none;
+}
+.latest-card-link:hover { color: var(--na-ink); }
+.latest-cover {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.latest-label {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--na-accent-dark);
+  margin-bottom: 0.25rem;
+}
+.latest-title {
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.latest-desc {
+  color: var(--na-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+.btn-play-sm {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--na-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(232, 134, 46, 0.4);
+}
+
+/* Empty state when no episode exists yet */
+.season-note {
+  background: #fff;
+  border: 1px solid var(--na-border);
+  border-radius: 18px;
+  box-shadow: var(--na-card-shadow);
+  position: relative;
+  z-index: 2;
+  margin-top: -28px;
+  text-align: center;
+}
+.season-note .season-note-title {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+.season-note p { color: var(--na-muted); margin-bottom: 0; }
+
+/* ---------- Pills ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.pill-sm { padding: 0.5rem 1.1rem; font-size: 0.9rem; }
+a.pill:hover { filter: brightness(1.06); color: #fff; }
+.pill-accent { background: var(--na-accent); color: #fff; }
+.pill-blue { background: var(--na-blue); color: #fff; }
+.pill-outline {
+  background: #fff;
+  color: var(--na-blue);
+  border: 2px solid var(--na-blue);
+}
+a.pill-outline:hover { background: var(--na-blue); color: #fff; }
+.pill[aria-disabled="true"],
+span.pill { cursor: default; }
+.pill-footer {
+  background: var(--na-frame);
+  color: #fff;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.85rem;
+}
+.pill-footer-outline {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 0.45rem 1.05rem;
+  font-size: 0.85rem;
+}
+a.pill-footer-outline:hover { background: #fff; color: var(--na-blue); }
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ---------- Episode grid ---------- */
+
+.episode-card {
+  display: block;
+  color: var(--na-ink);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--na-border);
+  border-radius: 14px;
+  overflow: hidden;
+  height: 100%;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.episode-card:hover {
+  color: var(--na-ink);
+  box-shadow: var(--na-card-shadow-hover);
+  transform: translateY(-3px);
+}
+.episode-card .cover-art {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+.episode-body { padding: 1.1rem 1.15rem 1.25rem; }
+.episode-card .episode-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.episode-card .episode-desc {
+  color: var(--na-muted);
+  font-size: 0.92rem;
+  margin-bottom: 0.8rem;
+}
+.episode-card .episode-meta {
+  color: var(--na-muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0;
+}
+
+/* ---------- General ---------- */
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.text-accent { color: var(--na-accent); }
+.text-accent:hover { color: var(--na-accent-dark); }
+.section-heading {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--na-ink);
+}
+.muted-2 { color: var(--na-muted); }
+
+.site-main { padding: 2.5rem 0 4rem; }
+
+/* ---------- Episode page ---------- */
+
+.episode-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.episode-cover {
+  width: 132px;
+  height: 132px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--na-card-shadow-hover);
+}
+.episode-header .episode-meta {
+  color: var(--na-muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+.episode-header h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; }
+.episode-header .lede { color: var(--na-muted); margin-bottom: 0; }
+
+.section { margin-top: 2.2rem; }
+.section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem; }
+
+.player audio { width: 100%; margin: 0.5rem 0; }
+.player-links { font-size: 0.9rem; color: var(--na-muted); }
+
+.chapters { padding-left: 1.25rem; }
+.chapters time { font-variant-numeric: tabular-nums; color: var(--na-muted); margin-right: 0.5rem; }
+
+.credits { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; }
+.credits dt { font-weight: 600; }
+.credits dd { margin: 0; }
+
+.license-line { font-size: 0.9rem; color: var(--na-muted); }
+.license-reuse { font-size: 0.9rem; }
+.note { color: var(--na-muted); font-size: 0.9rem; }
+
+/* ---------- About / license pages ---------- */
+
+.page-content h1 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 700; }
+.page-content h2 { margin-top: 2rem; font-size: 1.4rem; font-weight: 700; }
+.page-content a { color: var(--na-accent-dark); }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--na-blue);
+  color: var(--na-hero-text-muted);
+  padding: 2.6rem 0 2.2rem;
+}
+.site-footer .footer-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+.site-footer a.license-link { color: var(--na-hero-text-muted); }
+.site-footer a.license-link:hover { color: #fff; }
+
+/* ---------- Small-screen safety (375 px) ---------- */
+
+@media (max-width: 575.98px) {
+  .latest-card-link { flex-wrap: wrap; }
+  .latest-card-link .latest-cover { width: 64px; height: 64px; }
+  .latest-card-link .btn-play-sm { margin-left: auto; }
+  .hero-inner { margin-top: 3rem; }
+  .hero { padding-bottom: 3.5rem; }
+  .latest-card, .season-note { margin-top: -24px; }
+  .episode-cover { width: 96px; height: 96px; }
+}

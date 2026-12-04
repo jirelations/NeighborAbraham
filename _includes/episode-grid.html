@@ -1,0 +1,22 @@
+{% assign episodes = site.episodes | sort: 'date' | reverse %}
+{% assign rest = episodes | slice: 1, 100 %}
+{% if rest.size > 0 %}
+<section id="episodes" class="pb-5">
+  <h2 class="section-heading mb-3">All episodes</h2>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for ep in rest %}
+    {%- assign cover = ep.artwork | default: ep.image | default: '/assets/img/cover-dark.svg' -%}
+    <div class="col">
+      <a class="episode-card" href="{{ ep.url | relative_url }}">
+        <img class="cover-art" src="{% if cover contains 'http' %}{{ cover }}{% else %}{{ cover | relative_url }}{% endif %}" alt="Cover art: {{ ep.title | escape }}">
+        <div class="episode-body">
+          <h3 class="episode-title">{{ ep.title }}</h3>
+          <p class="episode-desc clamp-2">{{ ep.subtitle | default: ep.excerpt | strip_html }}</p>
+          <p class="episode-meta">{% if ep.season and ep.episode %}S{{ ep.season }}E{{ ep.episode }} · {% endif %}{{ ep.date | date: "%b %-d, %Y" }}{% if ep.duration %} · {{ ep.duration }}{% endif %}</p>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

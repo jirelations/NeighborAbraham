@@ -1,0 +1,25 @@
+# Channel-level feed fields — set ONCE, consumed by feed.xml.
+# Mirrors "Channel-level feed fields (set once)" in episode-metadata-spec.md.
+# These are the RHS values that are identical for every feed item.
+
+title: "Neighbor Abraham"
+link: "https://nathangibson.github.io/neighbor-abraham/"
+description: >
+  Practitioners break the taboo of asking neighbors about religion. An interview
+  podcast about the people whose daily job is deciphering tensions and encounters
+  between religions — child-development workers, teachers, football-club and
+  community-march organizers in places like Nigeria. Concrete, day-to-day
+  problems and how they were solved.
+language: "en"
+itunes_author: "Nathan P. Gibson and Marie"
+itunes_owner:
+  name: "Nathan P. Gibson"
+  email: "nathan.gibson@neighbor-abraham.example"   # REPLACE: real contact email
+itunes_image:
+  href: "https://archive.org/download/neighbor-abraham-cover/cover-3000.jpg"
+itunes_category:
+  text: "Religion & Spirituality"
+itunes_explicit: false
+itunes_type: "episodic"
+copyright: "© 2026 Nathan P. Gibson and contributors. Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+creativecommons_license: "https://creativecommons.org/licenses/by/4.0/"

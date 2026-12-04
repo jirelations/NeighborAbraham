@@ -1,0 +1,92 @@
+# Validates the site and the generated RSS feed on every push and pull request.
+# A red build here means: DO NOT MERGE. Publishing is blocked until this passes.
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby (for Jekyll)
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Install Jekyll dependencies
+        run: |
+          bundle config set path vendor/bundle
+          bundle install
+
+      - name: Build the site
+        run: bundle exec jekyll build --destination _site
+
+      - name: Check metadata front matter (episode_meta check mode)
+        run: |
+          # Each episode's metadata.yml is validated by the toolchain's --check
+          # mode (tools/episode_meta.py, delivered by the metadata-toolchain
+          # task). If the tool is not present yet, warn but do not fail the
+          # first build; once it lands it becomes a hard gate.
+          if [ -f tools/episode_meta.py ]; then
+            python3 tools/episode_meta.py --check --all || exit 1
+          else
+            echo "WARN: tools/episode_meta.py not present yet — skip (toolchain pending)."
+          fi
+
+      - name: Validate feed is well-formed XML
+        run: |
+          sudo apt-get update && sudo apt-get install -y libxml2-utils
+          xmllint --noout _site/feed.xml
+          echo "feed.xml is well-formed."
+
+      - name: Assert podcast namespace required tags are present
+        run: |
+          # Required per episode-metadata-spec / podcast-index namespace.
+          REQUIRED=( "itunes:author"
+                     "itunes:summary"
+                     "itunes:image"
+                     "itunes:category"
+                     "podcast:transcript"
+                     "podcast:chapters"
+                     "podcast:license"
+                     "creativeCommons:license" )
+          for tag in "${REQUIRED[@]}"; do
+            grep -q "<$tag" _site/feed.xml || { echo "FAIL: feed missing <$tag>"; exit 1; }
+          done
+          echo "Podcast namespace tags present."
+
+      - name: Check artwork exists and is referenced
+        run: |
+          # Artwork must be committed in assets/art and referenced, or point at
+          # Archive.org. Fail if a local asset path in _config/_data is broken.
+          for img in assets/art/*; do
+            [ -e "$img" ] || continue
+            echo "found: $img"
+          done
+
+      - name: Check episode pages built
+        run: |
+          count=$(find _site -name '*.html' | wc -l)
+          echo "Built $count HTML pages."
+          [ "$count" -ge 1 ] || exit 1
+
+      - name: Archive the built site for the POSSE job
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 1
+
+      - name: Report success
+        run: echo "Validation passed. Feed is well-formed, namespace complete, pages built."

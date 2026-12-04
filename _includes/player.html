@@ -1,0 +1,13 @@
+{% if page.audio_url %}
+<figure class="player">
+  <audio controls preload="none" src="{{ page.audio_url }}">
+    Your browser does not support the audio element.
+  </audio>
+  <figcaption class="player-links">
+    <a href="{{ page.audio_url }}" download>Download the audio</a>
+    {% if page.transcript_url %} · <a href="{{ page.transcript_url }}" download>Transcript (VTT)</a>{% endif %}
+  </figcaption>
+</figure>
+{% else %}
+<p class="note">Audio for this episode is not yet published. It will appear here and in the feed once the episode ships.</p>
+{% endif %}

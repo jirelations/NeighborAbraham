@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1616" width="1200" height="1616" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="heroC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1633"/>
+      <stop offset="0.75" stop-color="#16234d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1616" fill="#fbfcfd"/>
+  <text x="24" y="16" font-size="9.5" letter-spacing="1.5" fill="#9aa3b5">LAYOUT C — STICKY PLAYER + FILTERABLE EPISODE GRID (theverticalspace-style)</text>
+
+  <!-- ============ NAV ============ -->
+  <rect y="0" width="1200" height="66" fill="#ffffff"/>
+  <line x1="0" y1="66" x2="1200" y2="66" stroke="#e6e9f0"/>
+  <circle cx="56" cy="35" r="17" fill="#e8862e"/>
+  <text x="56" y="40" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">NA</text>
+  <text x="84" y="42" font-size="16" font-weight="bold" fill="#16234d">Neighbor Abraham</text>
+  <text x="880" y="42" font-size="13" fill="#55607a">Episodes</text>
+  <text x="950" y="42" font-size="13" fill="#55607a">About</text>
+  <text x="1010" y="42" font-size="13" fill="#55607a">Contact</text>
+  <rect x="1055" y="15" width="118" height="36" rx="18" fill="#e8862e"/>
+  <text x="1114" y="38" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">Subscribe</text>
+
+  <!-- ============ HERO ============ -->
+  <rect y="66" width="1200" height="340" fill="url(#heroC)"/>
+  <text x="90" y="130" font-size="11" font-weight="bold" letter-spacing="2" fill="#e8862e">PRACTICAL CONVERSATIONS</text>
+  <text x="88" y="172" font-size="38" font-weight="bold" fill="#fff">Neighbor Abraham</text>
+  <text x="90" y="206" font-size="15" fill="#c9d2e8">The people whose daily job is deciphering tensions</text>
+  <text x="90" y="228" font-size="15" fill="#c9d2e8">between religions — one 30-minute conversation at a time.</text>
+  <rect x="90" y="252" width="200" height="48" rx="24" fill="#e8862e"/>
+  <text x="190" y="281" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Subscribe free</text>
+  <rect x="305" y="252" width="180" height="48" rx="24" fill="none" stroke="#c9d2e8" stroke-width="1.5"/>
+  <text x="395" y="281" font-size="13" fill="#c9d2e8" text-anchor="middle">Copy RSS link</text>
+
+  <rect x="680" y="100" width="440" height="270" rx="16" fill="#22345f"/>
+  <rect x="880" y="140" width="80" height="180" rx="16" fill="#e8862e"/>
+  <rect x="872" y="312" width="96" height="10" rx="3" fill="#c86a1d"/>
+  <circle cx="920" cy="175" r="20" fill="#2c3f74"/>
+  <text x="680" y="398" font-size="10.5" fill="#7f8db0">artwork placeholder — door motif, bold flat shapes, one accent on deep blue/black</text>
+
+  <!-- ============ PLATFORM CHIPS ============ -->
+  <rect y="406" width="1200" height="84" fill="#f2f4f9"/>
+  <rect x="150" y="426" width="190" height="44" rx="22" fill="#ffffff" stroke="#e6e9f0"/>
+  <circle cx="178" cy="448" r="6" fill="#e8862e"/>
+  <text x="245" y="453" font-size="13" font-weight="bold" fill="#1c2333" text-anchor="middle">Apple Podcasts</text>
+  <rect x="360" y="426" width="190" height="44" rx="22" fill="#ffffff" stroke="#e6e9f0"/>
+  <circle cx="388" cy="448" r="6" fill="#1db954"/>
+  <text x="455" y="453" font-size="13" font-weight="bold" fill="#1c2333" text-anchor="middle">Spotify</text>
+  <rect x="570" y="426" width="190" height="44" rx="22" fill="#ffffff" stroke="#e6e9f0"/>
+  <circle cx="598" cy="448" r="6" fill="#e8862e"/>
+  <text x="665" y="453" font-size="13" font-weight="bold" fill="#1c2333" text-anchor="middle">Amazon Music</text>
+  <rect x="780" y="426" width="190" height="44" rx="22" fill="#16234d"/>
+  <text x="875" y="453" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">RSS feed</text>
+  <text x="1010" y="456" font-size="11" fill="#8a93a6">…and every app that reads RSS</text>
+
+  <!-- ============ LATEST EPISODE + INLINE PLAYER ============ -->
+  <text x="60" y="540" font-size="12" font-weight="bold" letter-spacing="2" fill="#e8862e">LATEST EPISODE</text>
+  <rect x="60" y="550" width="1080" height="240" rx="16" fill="#ffffff" stroke="#e6e9f0"/>
+  <rect x="95" y="580" width="180" height="180" rx="10" fill="#16234d"/>
+  <rect x="170" y="640" width="40" height="80" rx="8" fill="#e8862e"/>
+  <rect x="165" y="712" width="50" height="7" rx="3" fill="#c86a1d"/>
+
+  <text x="310" y="602" font-size="11" font-weight="bold" letter-spacing="1.5" fill="#e8862e">SEASON 1 · EPISODE 1</text>
+  <rect x="310" y="614" width="520" height="20" rx="4" fill="#1c2333"/>
+  <rect x="310" y="650" width="560" height="9" rx="4" fill="#d7dce6"/>
+  <rect x="310" y="666" width="500" height="9" rx="4" fill="#e6e9f0"/>
+
+  <!-- inline player UI -->
+  <circle cx="340" cy="722" r="26" fill="#e8862e"/>
+  <polygon points="332,710 332,734 352,722" fill="#fff"/>
+  <rect x="385" y="712" width="560" height="8" rx="4" fill="#e6e9f0"/>
+  <rect x="385" y="712" width="220" height="8" rx="4" fill="#e8862e"/>
+  <circle cx="605" cy="716" r="9" fill="#ffffff" stroke="#e8862e" stroke-width="3"/>
+  <text x="385" y="752" font-size="11.5" fill="#8a93a6">09:24 / 42:10</text>
+  <rect x="980" y="688" width="130" height="38" rx="19" fill="#fff" stroke="#e8862e" stroke-width="2"/>
+  <text x="1045" y="712" font-size="12.5" font-weight="bold" fill="#e8862e" text-anchor="middle">Show notes</text>
+
+  <!-- ============ EPISODES + FILTERS ============ -->
+  <text x="60" y="858" font-size="22" font-weight="bold" fill="#1c2333">All episodes</text>
+  <rect x="945" y="830" width="60" height="34" rx="17" fill="#e8862e"/>
+  <text x="975" y="852" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">All</text>
+  <rect x="1015" y="830" width="88" height="34" rx="17" fill="#fff" stroke="#d0d4dc" stroke-width="1.5"/>
+  <text x="1059" y="852" font-size="12" fill="#55607a" text-anchor="middle">Season 1</text>
+  <rect x="1113" y="830" width="88" height="34" rx="17" fill="#fff" stroke="#d0d4dc" stroke-width="1.5"/>
+  <text x="1157" y="852" font-size="12" fill="#55607a" text-anchor="middle">Season 2</text>
+
+  <!-- grid row 1 -->
+  <g>
+    <rect x="45" y="905" width="350" height="300" rx="12" fill="#ffffff" stroke="#e6e9f0"/>
+    <rect x="45" y="905" width="350" height="180" fill="#16234d"/>
+    <rect x="270" y="945" width="46" height="76" rx="10" fill="#e8862e"/>
+    <rect x="270" y="1015" width="46" height="10" rx="3" fill="#c86a1d"/>
+    <rect x="293" y="1055" width="76" height="24" rx="12" fill="#0e1633"/>
+    <text x="331" y="1071" font-size="10.5" fill="#fff" text-anchor="middle">38 min</text>
+    <rect x="67" y="1105" width="260" height="13" rx="3" fill="#1c2333"/>
+    <rect x="67" y="1131" width="310" height="8" rx="4" fill="#d7dce6"/>
+    <rect x="67" y="1145" width="270" height="8" rx="4" fill="#e6e9f0"/>
+    <text x="67" y="1176" font-size="11" fill="#8a93a6">S1E1 · 12 Jan 2026</text>
+  </g>
+  <g>
+    <rect x="425" y="905" width="350" height="300" rx="12" fill="#ffffff" stroke="#e6e9f0"/>
+    <rect x="425" y="905" width="350" height="180" fill="#1c2c5e"/>
+    <rect x="650" y="945" width="46" height="76" rx="10" fill="#e8862e"/>
+    <rect x="673" y="1055" width="76" height="24" rx="12" fill="#0e1633"/>
+    <text x="711" y="1071" font-size="10.5" fill="#fff" text-anchor="middle">41 min</text>
+    <rect x="447" y="1105" width="260" height="13" rx="3" fill="#1c2333"/>
+    <rect x="447" y="1131" width="310" height="8" rx="4" fill="#d7dce6"/>
+    <rect x="447" y="1145" width="250" height="8" rx="4" fill="#e6e9f0"/>
+    <text x="447" y="1176" font-size="11" fill="#8a93a6">S1E2 · 5 Jan 2026</text>
+  </g>
+  <g>
+    <rect x="805" y="905" width="350" height="300" rx="12" fill="#ffffff" stroke="#e6e9f0"/>
+    <rect x="805" y="905" width="350" height="180" fill="#22345f"/>
+    <rect x="1030" y="945" width="46" height="76" rx="10" fill="#e8862e"/>
+    <rect x="1053" y="1055" width="76" height="24" rx="12" fill="#0e1633"/>
+    <text x="1091" y="1071" font-size="10.5" fill="#fff" text-anchor="middle">45 min</text>
+    <rect x="827" y="1105" width="260" height="13" rx="3" fill="#1c2333"/>
+    <rect x="827" y="1131" width="310" height="8" rx="4" fill="#d7dce6"/>
+    <rect x="827" y="1145" width="260" height="8" rx="4" fill="#e6e9f0"/>
+    <text x="827" y="1176" font-size="11" fill="#8a93a6">S1E3 · 22 Dec 2025</text>
+  </g>
+
+  <!-- grid row 2 -->
+  <g>
+    <rect x="45" y="1225" width="350" height="300" rx="12" fill="#ffffff" stroke="#e6e9f0"/>
+    <rect x="45" y="1225" width="350" height="180" fill="#1c2c5e"/>
+    <rect x="270" y="1265" width="46" height="76" rx="10" fill="#e8862e"/>
+    <rect x="293" y="1375" width="76" height="24" rx="12" fill="#0e1633"/>
+    <text x="331" y="1391" font-size="10.5" fill="#fff" text-anchor="middle">40 min</text>
+    <rect x="67" y="1425" width="260" height="13" rx="3" fill="#1c2333"/>
+    <rect x="67" y="1451" width="310" height="8" rx="4" fill="#d7dce6"/>
+    <rect x="67" y="1465" width="250" height="8" rx="4" fill="#e6e9f0"/>
+    <text x="67" y="1496" font-size="11" fill="#8a93a6">S1E4 · 15 Dec 2025</text>
+  </g>
+  <g>
+    <rect x="425" y="1225" width="350" height="300" rx="12" fill="#ffffff" stroke="#e6e9f0"/>
+    <rect x="425" y="1225" width="350" height="180" fill="#16234d"/>
+    <rect x="650" y="1265" width="46" height="76" rx="10" fill="#e8862e"/>
+    <rect x="673" y="1375" width="76" height="24" rx="12" fill="#0e1633"/>
+    <text x="711" y="1391" font-size="10.5" fill="#fff" text-anchor="middle">36 min</text>
+    <rect x="447" y="1425" width="260" height="13" rx="3" fill="#1c2333"/>
+    <rect x="447" y="1451" width="310" height="8" rx="4" fill="#d7dce6"/>
+    <rect x="447" y="1465" width="270" height="8" rx="4" fill="#e6e9f0"/>
+    <text x="447" y="1496" font-size="11" fill="#8a93a6">S1E5 · 8 Dec 2025</text>
+  </g>
+  <g>
+    <rect x="805" y="1225" width="350" height="300" rx="12" fill="#ffffff" stroke="#e6e9f0"/>
+    <rect x="805" y="1225" width="350" height="180" fill="#22345f"/>
+    <rect x="1030" y="1265" width="46" height="76" rx="10" fill="#e8862e"/>
+    <rect x="1053" y="1375" width="76" height="24" rx="12" fill="#0e1633"/>
+    <text x="1091" y="1391" font-size="10.5" fill="#fff" text-anchor="middle">41 min</text>
+    <rect x="827" y="1425" width="260" height="13" rx="3" fill="#1c2333"/>
+    <rect x="827" y="1451" width="310" height="8" rx="4" fill="#d7dce6"/>
+    <rect x="827" y="1465" width="260" height="8" rx="4" fill="#e6e9f0"/>
+    <text x="827" y="1496" font-size="11" fill="#8a93a6">S1E6 · 1 Dec 2025</text>
+  </g>
+
+  <!-- ============ FOOTER ============ -->
+  <rect y="1525" width="1200" height="37" fill="#16234d"/>
+  <text x="600" y="1548" font-size="11" fill="#7f8db0" text-anchor="middle">© 2026 Nathan P. Gibson and contributors · Licensed CC BY 4.0 · Attribution: "Episode title", Neighbor Abraham</text>
+
+  <!-- ============ STICKY PLAYER (pinned to viewport, all pages) ============ -->
+  <rect y="1562" width="1200" height="54" fill="#0d1533"/>
+  <rect y="1562" width="1200" height="3" fill="#e8862e"/>
+  <rect x="30" y="1570" width="40" height="40" rx="6" fill="#22345f"/>
+  <circle cx="145" cy="1590" r="20" fill="#e8862e"/>
+  <polygon points="139,1580 139,1600 156,1590" fill="#fff"/>
+  <rect x="230" y="1582" width="200" height="9" rx="3" fill="#55607a"/>
+  <rect x="230" y="1576" width="380" height="6" rx="3" fill="#22345f"/>
+  <rect x="230" y="1576" width="150" height="6" rx="3" fill="#e8862e"/>
+  <circle cx="380" cy="1579" r="7" fill="#ffffff" stroke="#e8862e" stroke-width="3"/>
+  <text x="625" y="1583" font-size="10.5" fill="#aebbd8">09:24 / 42:10</text>
+  <text x="860" y="1583" font-size="10.5" fill="#7f8db0">sticky mini-player — persists on every page of the site</text>
+  <rect x="1080" y="1573" width="98" height="32" rx="16" fill="none" stroke="#aebbd8" stroke-width="1.5"/>
+  <text x="1129" y="1594" font-size="11" fill="#fff" text-anchor="middle">Subscribe</text>
+</svg>

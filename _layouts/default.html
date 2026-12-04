@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.data.channel.language | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%- seo title=false -%}
+    <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }} — {{ site.tagline }}{% endif %}</title>
+    <meta name="description" content="{{ page.subtitle | default: site.description }}">
+    {%- if page.artwork or page.image -%}
+    <meta property="og:image" content="{% if page.artwork %}{{ page.artwork | absolute_url }}{% else %}{{ page.image | absolute_url }}{% endif %}">
+    {%- endif -%}
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="stylesheet" href="{{ '/assets/vendor/bootstrap.min.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/vendor/fontawesome/css/all.min.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.data.channel.title }} — RSS" href="{{ '/feed.xml' | absolute_url }}">
+  </head>
+  <body class="bg-white">
+    {% unless page.hero %}
+    <header class="site-header-bar">
+      {% include navbar.html %}
+    </header>
+    {% endunless %}
+
+    {% if page.hero %}
+      {{ content }}
+    {% else %}
+    <main class="container-xl px-3 px-lg-4 site-main page-content">
+      {{ content }}
+    </main>
+    {% endif %}
+
+    {% include footer.html %}
+  </body>
+</html>

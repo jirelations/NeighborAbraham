@@ -1,0 +1,58 @@
+# Neighbor Abraham — Jekyll site configuration
+# GitHub Pages, project site at https://nathangibson.github.io/neighbor-abraham/
+# The episode collection (_episodes) is the canonical record of every episode.
+
+# --- Site identity ---
+title: "Neighbor Abraham"
+tagline: "We help you break the taboo of asking your neighbor about their religion."
+description: "Practitioners break the taboo of asking neighbors about religion. Interview podcast: the people whose daily job is deciphering tensions and encounters between religions."
+author: "Nathan P. Gibson and contributors"
+url: "https://nathangibson.github.io"
+baseurl: "/neighbor-abraham"
+
+# --- Collections ---
+collections:
+  episodes:
+    output: true
+    permalink: /:slug/
+
+defaults:
+  - scope:
+      path: "_episodes"
+      type: episodes
+    values:
+      layout: episode
+
+# --- Build settings ---
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+future: true
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# --- SEO (Open Graph / meta) ---
+# Default OG image: the show's square artwork. Per-episode OG images are set in
+# the episode's own front matter (image: field) and win over this default.
+image: "/assets/art/cover-3000.jpg"
+twitter:
+  card: summary_large_image
+
+# --- Exclude non-page files from the built site ---
+# Keep repo-level docs and tooling out of the published site. Only enumerate
+# specific files/folders — NOT "*.md", which would also drop index/about/license.
+exclude:
+  - ".github"
+  - "tools"
+  - "docs"
+  - "README.md"
+  - "LICENSE"
+  - "SETUP.md"
+  - "ADD-EPISODE.md"
+  - "PUBLISHING.md"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - ".gitignore"
+  - "vendor"

@@ -1,0 +1,65 @@
+---
+layout: default
+---
+
+<article class="episode">
+  {%- assign cover = page.artwork | default: page.image | default: '/assets/img/cover-dark.svg' -%}
+  <header class="episode-header">
+    <img class="episode-cover" src="{% if cover contains 'http' %}{{ cover }}{% else %}{{ cover | relative_url }}{% endif %}" alt="Cover art: {{ page.title | escape }}">
+    <div>
+      <p class="episode-meta">{% if page.season and page.episode %}S{{ page.season }}E{{ page.episode }} · {% endif %}{{ page.date | date: "%B %-d, %Y" }}{% if page.duration %} · {{ page.duration }}{% endif %}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="lede">{{ page.subtitle }}</p>{% endif %}
+    </div>
+  </header>
+
+  <!-- 1. Player + download link -->
+  {% include player.html %}
+
+  <!-- 2. What this episode is about -->
+  {%- assign about_text = page.what_this_is | default: page.excerpt | strip_html | strip -%}
+  {% if about_text != "" %}
+  <section class="section" aria-labelledby="what">
+    <h2 id="what">What this episode is about</h2>
+    <p>{{ about_text }}</p>
+  </section>
+  {% endif %}
+
+  <!-- 3. In this episode -->
+  {% if page.in_this_episode %}
+  <section class="section" aria-labelledby="inthis">
+    <h2 id="inthis">In this episode</h2>
+    <ul>
+      {% for q in page.in_this_episode %}
+        <li>{{ q }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <!-- 4. The guest -->
+  {% if page.guest %}
+  <section class="section" aria-labelledby="guest">
+    <h2 id="guest">The guest</h2>
+    <p>{{ page.guest }}</p>
+    <p class="guest-bio">{{ page.guest_bio }}</p>
+  </section>
+  {% endif %}
+
+  <!-- 5. Chapters -->
+  {% if page.chapters %}
+  <section class="section" aria-labelledby="chapters">
+    <h2 id="chapters">Chapters</h2>
+    {% include chapters.html chapters=page.chapters %}
+  </section>
+  {% endif %}
+
+  <!-- 6. Transcript -->
+  <section class="section" aria-labelledby="transcript">
+    <h2 id="transcript">Transcript</h2>
+    {% include transcript.html %}
+  </section>
+
+  <!-- 7. Credits and licence -->
+  {% include licence.html %}
+</article>

@@ -1,0 +1,12 @@
+<nav class="d-flex flex-wrap align-items-center gap-3 px-3 px-lg-4 py-3" aria-label="Main">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <span class="brand-mark">NA</span>
+    <span class="brand-name">{{ site.data.channel.title | default: site.title }}</span>
+  </a>
+  <div class="d-none d-sm-flex align-items-center gap-4 ms-auto me-3 fw-semibold">
+    <a class="nav-link-light" href="{{ '/' | relative_url }}">Episodes</a>
+    <a class="nav-link-light" href="{{ '/about' | relative_url }}">About</a>
+    <a class="nav-link-light" href="{{ '/license' | relative_url }}">License</a>
+  </div>
+  <a class="pill pill-accent pill-sm ms-auto ms-sm-0" href="{{ '/' | relative_url }}#subscribe">Subscribe</a>
+</nav>
