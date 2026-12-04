@@ -31,6 +31,9 @@ jobs:
       - name: Build the site
         run: bundle exec jekyll build --destination _site
 
+      - name: Check local assets resolve (Bootstrap / FontAwesome vendored)
+        run: python3 tools/check_assets.py _site
+
       - name: Check metadata front matter (episode_meta check mode)
         run: |
           # Each episode's metadata.yml is validated by the toolchain's --check
