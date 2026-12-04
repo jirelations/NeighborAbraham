@@ -2,6 +2,12 @@
    Neighbor Abraham — site styles (Layout A: Hero Overlay)
    Built on Bootstrap 5.3 (vendored). Palette per brand bible:
    deep blue/black + one warm accent.
+
+   Division of labour: Bootstrap owns grid, container, flex, spacing
+   utilities and buttons; this file only adds the brand skin (hero
+   gradient, pills, episode cards, season bands) and the few pixel
+   values the approved mockup pins down. Do not re-declare Bootstrap
+   grid/spacing rules here — use its classes in the templates.
    ============================================================ */
 
 :root {
@@ -11,7 +17,7 @@
   --na-accent: #e8862e;
   --na-accent-dark: #c86a1d;
   --na-frame: #22345f;
-  --na-ink: #1c2333;
+  --na-ink: #212529;
   --na-muted: #8a93a6;
   --na-hero-text-muted: #c9d2e8;
   --na-border: #e6e9f0;
@@ -251,7 +257,6 @@ a:hover { color: var(--na-accent); }
   white-space: nowrap;
   transition: filter 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
-.pill-sm { padding: 0.5rem 1.1rem; font-size: 0.9rem; }
 a.pill:hover { filter: brightness(1.06); color: #fff; }
 .pill-accent { background: var(--na-accent); color: #fff; }
 .pill-blue { background: var(--na-blue); color: #fff; }
