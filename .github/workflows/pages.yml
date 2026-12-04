@@ -1,0 +1,66 @@
+# Builds the Jekyll site and deploys it to GitHub Pages.
+#
+# This repo uses Pages source = "GitHub Actions", so a workflow MUST upload a
+# Pages artifact and run actions/deploy-pages — GitHub does not build Jekyll
+# itself in that mode. (validate.yml only validates; it never deploys.)
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Install Jekyll dependencies
+        run: |
+          bundle config set path vendor/bundle
+          bundle install
+
+      - name: Build the site
+        run: bundle exec jekyll build --destination _site
+
+      - name: Validate the feed
+        run: |
+          sudo apt-get update && sudo apt-get install -y libxml2-utils
+          xmllint --noout _site/feed.xml
+          python3 tools/check_feed.py _site/feed.xml
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

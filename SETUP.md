@@ -75,8 +75,12 @@ git add -A && git commit -m "Configure channel metadata and artwork" && git push
 ```
 
 1. The `validate` Action builds the site and checks the feed — it must go green.
-2. Open the site and confirm the homepage, About, License, and empty feed render.
-3. Confirm `https://jirelations.github.io/NeighborAbraham/feed.xml` opens.
+2. The `pages` Action builds and deploys the site. In **Settings → Pages** the
+   source must be **GitHub Actions** (not "Deploy from a branch"); `validate`
+   alone never publishes anything. The deploy job uses
+   `.github/workflows/pages.yml`.
+3. Open the site and confirm the homepage, About, License, and empty feed render.
+4. Confirm `https://jirelations.github.io/NeighborAbraham/feed.xml` opens.
 
 ## 7. Toolchain (separate card)
 
