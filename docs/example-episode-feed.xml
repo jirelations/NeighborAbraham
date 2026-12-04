@@ -1,0 +1,43 @@
+<!-- Generated from examples/s01-e01-example-complete-metadata.md by a local
+     Jekyll build; this is exactly the <item> the feed emits for that page. -->
+<item>
+      <title>Example: talking across the fence</title>
+      <link>https://jirelations.github.io/NeighborAbraham/s01-e01-example-episode/</link>
+      <guid isPermaLink="false">neighbor-abraham-s01-e01-example-episode</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0100</pubDate>
+      <author>Nathan P. Gibson and Marie</author>
+      <description>Fictional demonstration episode: it fills every RSS and page field so a real episode can be copied from it.</description>
+      <content:encoded><![CDATA[<h2 id="what-happens">What happens</h2>
+
+<p>This is <strong>example text</strong> for a fictional episode. It demonstrates the show-notes
+block that podcast apps render from <code class="language-plaintext highlighter-rouge">content:encoded</code>: a short scene, who speaks,
+and what the listener takes away.</p>
+
+<ul>
+  <li>A concrete moment from the conversation</li>
+  <li>The everyday problem the guest was solving</li>
+  <li>What changed afterwards</li>
+</ul>
+
+<p>Replace this with 150–400 words for a real episode.</p>
+]]></content:encoded>
+      <enclosure url="https://archive.org/download/neighbor-abraham-example/s01-e01-example-episode.mp3" length="36700160" type="audio/mpeg"/>
+      <itunes:title>Example: talking across the fence</itunes:title>
+      <itunes:subtitle>A fictional episode used to show every field the feed needs (max 100 chars).</itunes:subtitle>
+      <itunes:summary>Fictional demonstration episode: it fills every RSS and page field so a real episode can be copied from it.</itunes:summary>
+      <itunes:duration>00:38:12</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://archive.org/download/neighbor-abraham-example/cover-3000.jpg"/>
+      <itunes:season>1</itunes:season>
+      <podcast:season>1</podcast:season>
+      <itunes:episode>1</itunes:episode>
+      <podcast:episode>1</podcast:episode>
+      <podcast:guid>00000000-0000-4000-8000-000000000001</podcast:guid>
+      <podcast:transcript url="https://archive.org/download/neighbor-abraham-example/s01-e01-example-episode.vtt" type="text/vtt"/>
+      <podcast:chapters url="https://archive.org/download/neighbor-abraham-example/s01-e01-example-episode-chapters.json" type="application/json"/>
+      <podcast:license>https://creativecommons.org/licenses/by/4.0/</podcast:license>
+      <podcast:person role="host">Nathan P. Gibson</podcast:person>
+      <podcast:person role="host">Marie</podcast:person>
+      <podcast:person role="guest">Example Guest</podcast:person>
+    </item>

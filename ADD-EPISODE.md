@@ -10,20 +10,24 @@ let a broken episode merge.
 > to check is that both secrets are still set — the script itself is
 > idempotent, so re-running is always safe.
 
-1. **Copy the latest episode file.**
-   `cp _episodes/<previous-slug>.md _episodes/<new-slug>.md`
+1. **Copy the worked example** (every field filled and explained):
+   `cp examples/s01-e01-example-complete-metadata.md _episodes/<new-slug>.md`
+   Full field table: `docs/example-episode-metadata.md`; the exact `<item>` it
+   produces: `docs/example-episode-feed.xml`.
 
-2. **Paste the front matter.** Open the new file and replace **every field
-   between the leading `---` lines** with the front-matter block generated from
-   the episode's `metadata.yml` (run `python3 tools/episode_meta.py <episode-dir>`).
-   Keep all other lines exactly as they are.
+2. **Replace every EXAMPLE value** with the episode's real values from its
+   `metadata.yml`: front matter fields are listed one by one in
+   `docs/example-episode-metadata.md`, with what each one emits. Rename `slug`,
+   `guid`, and the audio/transcript/chapters URLs to the new episode.
 
 3. **Set the page fields that the feed needs.**
-   Confirm `slug`, `guid`, `podcast_guid`, `title`, `subtitle`, `date`,
-   `duration`, `audio_url`, `transcript_url`, `artwork`, `guest`, `chapters`,
-   `credits`, and `license` are all present and non-empty. `duration` is
-   `HH:MM:SS` (Apple's format). If `podcast_guid` is missing, mint one:
-   `python3 tools/mint_podcast_guid.py _episodes/<new-slug>.md` (never change
+   Confirm `slug`, `guid`, `podcast_guid`, `title`, `subtitle`, `summary`,
+   `description`, `date`, `season`, `episode`, `episode_type`, `explicit`,
+   `duration`, `audio_url`, `audio_bytes`, `audio_mime`, `artwork`, `image`,
+   `transcript_url`, `chapters_url`, `guest_name`, `guest`, `chapters`,
+   `credits`, and `license` are set (optional tags may be omitted, never empty).
+   `duration` is `HH:MM:SS` (Apple's format). If `podcast_guid` is missing, mint
+   one: `python3 tools/mint_podcast_guid.py _episodes/<new-slug>.md` (never change
    an existing one — it is the episode's Podcasting 2.0 identity).
 
 4. **Add the guest bio and "what this is about".** In the body, fill

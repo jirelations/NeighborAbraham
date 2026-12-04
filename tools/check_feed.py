@@ -14,6 +14,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+from urllib.parse import urlsplit
 
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
 
@@ -99,12 +100,20 @@ def main():
         warnings.append("feed has ZERO items (expected only before the first episode ships)")
     for i, item in enumerate(items, 1):
         title = text(item, "title", f"item {i}: title")
-        text(item, "link", f"item {i}: link")
+        link = text(item, "link", f"item {i}: link")
         guid_el = item.find("guid", NS)
         if guid_el is None or not (guid_el.text or "").strip():
             failures.append(f"item {i}: missing/empty guid")
         elif guid_el.get("isPermaLink") != "false":
             failures.append(f"item {i}: guid must be isPermaLink=\"false\"")
+        else:
+            guid_value = (guid_el.text or "").strip()
+            slug = urlsplit(link).path.rstrip("/").split("/")[-1] if link else ""
+            expected = f"neighbor-abraham-{slug}" if slug else ""
+            if expected and guid_value != expected:
+                failures.append(
+                    f"item {i}: guid should be {expected!r} (neighbor-abraham-<slug>), got {guid_value!r}"
+                )
         pub = text(item, "pubDate", f"item {i}: pubDate")
         if pub:
             try:

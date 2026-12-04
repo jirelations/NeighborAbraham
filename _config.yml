@@ -47,6 +47,7 @@ exclude:
   - ".github"
   - "tools"
   - "docs"
+  - "examples"
   - "README.md"
   - "LICENSE"
   - "SETUP.md"

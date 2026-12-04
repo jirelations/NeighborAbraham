@@ -7,7 +7,10 @@
   front matter has a URL — never as empty attributes.
 {%- endcomment -%}
 {%- assign ep = include.ep -%}
-{%- assign ep_guid = ep.guid | default: "neighbor-abraham-" | append: ep.slug -%}
+{%- assign ep_guid = ep.guid -%}
+{%- if ep_guid == nil or ep_guid == "" -%}
+{%- assign ep_guid = "neighbor-abraham-" | append: ep.slug -%}
+{%- endif -%}
 {%- assign ep_summary = ep.summary | default: ep.subtitle -%}
     <item>
       <title>{{ ep.title | xml_escape }}</title>
