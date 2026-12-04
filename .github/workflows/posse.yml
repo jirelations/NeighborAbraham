@@ -1,0 +1,81 @@
+# POSSE: on merge to main, post each episode whose page file changed to BlueSky
+# with a link card, then append the post URL to that episode's syndication: list.
+#
+# The humans never hand-post. This Action is the only thing that posts.
+# The episode is identified by changed files, not commit-message keywords, so a
+# commit message is never misread and re-runs are idempotent (the script skips
+# slugs already syndicated).
+#
+# Requires repo secrets:  BS_HANDLE  (e.g. neighborabraham.bsky.social)
+#                         BS_APP_PASSWORD
+name: posse
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # to append the syndication URL and commit it back
+
+jobs:
+  post-to-bluesky:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect changed episode slugs
+        id: slugs
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            changed=$(git ls-files '_episodes/*.md')
+          else
+            changed=$(git diff --name-only "$BEFORE" "${GITHUB_SHA}" -- _episodes/ || true)
+          fi
+          slugs=""
+          for f in $changed; do
+            case "$f" in
+              _episodes/*.md) slugs="$slugs $(basename "$f" .md)" ;;
+            esac
+          done
+          if [ -z "$(echo "$slugs" | tr -d ' ')" ]; then
+            echo "No episode files changed; nothing to post."
+            exit 0
+          fi
+          echo "changed-slugs: $slugs"
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Post changed episodes to BlueSky
+        env:
+          BS_HANDLE: ${{ secrets.BS_HANDLE }}
+          BS_APP_PASSWORD: ${{ secrets.BS_APP_PASSWORD }}
+          SITE_URL: https://nathangibson.github.io/neighbor-abraham
+        run: |
+          args=""
+          for slug in ${{ steps.slugs.outputs.slugs }}; do
+            args="$args --slug $slug"
+          done
+          python3 tools/posse_bluesky.py \
+            --handle "$BS_HANDLE" \
+            --app-password "$BS_APP_PASSWORD" \
+            --site-url "$SITE_URL" \
+            --episodes-dir _episodes \
+            $args
+
+      - name: Commit the syndication URLs back (if changed)
+        if: always()
+        run: |
+          git config user.name "neighbor-abraham-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add _episodes/
+          git diff --cached --quiet || { git commit -m "Record BlueSky syndication URLs"; git push; }
+          echo "syndication recorded."

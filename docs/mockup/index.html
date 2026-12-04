@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neighbor Abraham — We help you break the taboo of asking your neighbor about their religion.</title>
+  <meta name="description" content="Interview podcast. Practitioners on the ground talk about everyday problems and encounters between neighbors of different religions — and what actually solved them.">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/mockup.css">
+</head>
+<body class="bg-white">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <nav class="d-flex flex-wrap align-items-center gap-3 px-3 px-lg-4 py-3" aria-label="Main">
+      <a class="brand" href="#">
+        <span class="brand-mark">NA</span>
+        <span class="brand-name">Neighbor Abraham</span>
+      </a>
+      <div class="d-none d-sm-flex align-items-center gap-4 ms-auto me-3 fw-semibold">
+        <a class="nav-link-light" href="#episodes">Episodes</a>
+        <a class="nav-link-light" href="#" aria-disabled="true">About</a>
+        <a class="nav-link-light" href="#" aria-disabled="true">Contact</a>
+      </div>
+      <a class="pill pill-accent pill-sm ms-auto ms-sm-0" href="#subscribe">Subscribe</a>
+    </nav>
+
+    <!-- Door-motif artwork, right side (flat SVG; no photo) -->
+    <div class="hero-art" aria-hidden="true">
+      <img class="img-fluid" src="assets/img/door-motif-hero.svg" alt="">
+    </div>
+
+    <div class="hero-inner px-3">
+      <p class="hero-eyebrow">An interview podcast</p>
+      <h1 class="hero-title">Neighbor Abraham</h1>
+      <p class="hero-tagline">We help you break the taboo of asking your neighbor about their religion.</p>
+      <!-- Play button is visual-only in the mockup: no audio is hosted yet.
+           Wire it to the first real Archive.org enclosure URL when it exists. -->
+      <a class="btn-play-hero" href="#" role="button" aria-label="Play the latest episode (placeholder audio — none yet)">
+        <span class="play-triangle" aria-hidden="true"></span>
+      </a>
+      <p class="hero-play-caption">Play the latest episode</p>
+    </div>
+  </header>
+
+  <main class="container-xl px-3 px-lg-4">
+
+    <!-- ================= FLOATING LATEST-EPISODE CARD ================= -->
+    <section id="latest-episode" class="latest-card p-3 p-sm-4">
+      <a class="latest-card-link" href="#" aria-label="S1E1 · When the adults disagree about the child (episode page — placeholder)">
+        <img class="latest-cover" src="assets/img/cover-dark.svg" alt="">
+        <div class="flex-grow-1 min-w-0">
+          <p class="latest-label">Latest episode</p>
+          <h2 class="latest-title">S1E1 · When the adults disagree about the child</h2>
+          <p class="latest-desc clamp-2">A child-development worker on what happens when the adults around a child disagree about what that child should learn and become.</p>
+        </div>
+        <span class="btn-play-sm" aria-hidden="true"><span class="play-triangle-sm"></span></span>
+      </a>
+    </section>
+
+    <!-- ================= SUBSCRIBE ROW ================= -->
+    <section id="subscribe" class="text-center py-5">
+      <h2 class="section-heading mb-1">Listen wherever you go</h2>
+      <p class="muted-2 mb-4">Pick your favourite app — new episodes appear automatically</p>
+      <!-- Order = platform popularity per publication-plan.md §3 (US weekly podcast
+           consumers, "used most often"): YouTube/YouTube Music → Spotify → Apple →
+           Amazon → iHeartRadio → RSS. URLs are placeholders until one-time
+           registration happens (feed URL is final). -->
+      <div class="pill-row">
+        <a class="pill pill-accent" href="#" aria-disabled="true" title="YouTube Music &mdash; most-used podcast platform">
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube Music
+        </a>
+        <a class="pill pill-blue" href="#" aria-disabled="true" title="Spotify">
+          <i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify
+        </a>
+        <a class="pill pill-outline" href="#" aria-disabled="true" title="Apple Podcasts &mdash; also feeds most smaller apps">
+          <i class="fa-brands fa-apple" aria-hidden="true"></i> Apple Podcasts
+        </a>
+        <a class="pill pill-outline" href="#" aria-disabled="true" title="Amazon Music &amp; Audible">
+          <i class="fa-brands fa-amazon" aria-hidden="true"></i> Amazon Music
+        </a>
+        <a class="pill pill-outline" href="#" aria-disabled="true" title="iHeartRadio">
+          <i class="fa-solid fa-radio" aria-hidden="true"></i> iHeartRadio
+        </a>
+        <a class="pill pill-outline" href="https://nathangibson.github.io/neighbor-abraham/feed.xml" title="Generic feed — works in every podcast app">
+          <i class="fa-solid fa-rss" aria-hidden="true"></i> RSS feed
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= EPISODE GRID ================= -->
+    <section id="episodes" class="pb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+        <h2 class="section-heading mb-0">All episodes</h2>
+        <a class="text-accent fw-semibold text-decoration-none" href="#" aria-disabled="true">View all →</a>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        <!-- Episode cards: URLs (href="#") are placeholders until episode pages exist -->
+        <div class="col">
+          <a class="episode-card" href="#">
+            <img class="cover-art" src="assets/img/cover-dark.svg" alt="Cover art: door motif on deep blue — placeholder for S1E1">
+            <div class="episode-body">
+              <h3 class="episode-title">When the adults disagree about the child</h3>
+              <p class="episode-desc clamp-2">A child-development worker on what happens when the adults around a child disagree about what that child should learn and become.</p>
+              <p class="episode-meta">S1E1 · 12 Jan 2026 · 42 min</p>
+            </div>
+          </a>
+        </div>
+        <div class="col">
+          <a class="episode-card" href="#">
+            <img class="cover-art" src="assets/img/cover-mid.svg" alt="Cover art: door motif on mid blue — placeholder for S1E2">
+            <div class="episode-body">
+              <h3 class="episode-title">Making friends across the schoolyard</h3>
+              <p class="episode-desc clamp-2">A teacher in Germany on helping teenagers build friendships across religious lines — and what to do when parents push back.</p>
+              <p class="episode-meta">S1E2 · 5 Jan 2026 · 38 min</p>
+            </div>
+          </a>
+        </div>
+        <div class="col">
+          <a class="episode-card" href="#">
+            <img class="cover-art" src="assets/img/cover-light.svg" alt="Cover art: door motif on light blue — placeholder for S1E3">
+            <div class="episode-body">
+              <h3 class="episode-title">The football club that held the neighborhood together</h3>
+              <p class="episode-desc clamp-2">A coach on what it takes to run a shared football club in a region where the team can literally save a neighbor's life.</p>
+              <p class="episode-meta">S1E3 · 22 Dec 2025 · 45 min</p>
+            </div>
+          </a>
+        </div>
+        <div class="col">
+          <a class="episode-card" href="#">
+            <img class="cover-art" src="assets/img/cover-mid.svg" alt="Cover art: door motif on mid blue — placeholder for S1E4">
+            <div class="episode-body">
+              <h3 class="episode-title">What a community march can do</h3>
+              <p class="episode-desc clamp-2">Practitioners on the ground in Nigeria on how one community march changed the everyday problems of the people who came.</p>
+              <p class="episode-meta">S1E4 · 15 Dec 2025 · 40 min</p>
+            </div>
+          </a>
+        </div>
+        <div class="col">
+          <a class="episode-card" href="#">
+            <img class="cover-art" src="assets/img/cover-dark.svg" alt="Cover art: door motif on deep blue — placeholder for S1E5">
+            <div class="episode-body">
+              <h3 class="episode-title">Asking the neighbor: a field guide for parents</h3>
+              <p class="episode-desc clamp-2">Practical language and permission for parents who want to ask the neighbor what they actually believe — without making it strange.</p>
+              <p class="episode-meta">S1E5 · 8 Dec 2025 · 36 min</p>
+            </div>
+          </a>
+        </div>
+        <div class="col">
+          <a class="episode-card" href="#">
+            <img class="cover-art" src="assets/img/cover-light.svg" alt="Cover art: door motif on light blue — placeholder for S1E6">
+            <div class="episode-body">
+              <h3 class="episode-title">Tea with the neighbor who works with kids</h3>
+              <p class="episode-desc clamp-2">A youth worker on the small, daily moments that make a neighborhood work — and the taboos that make them hard to talk about.</p>
+              <p class="episode-meta">S1E6 · 1 Dec 2025 · 41 min</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container-xl px-3 px-lg-4">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-6">
+          <p class="footer-title mb-1">Neighbor Abraham</p>
+          <p class="mb-0 small">© 2026 Nathan P. Gibson and contributors · Licensed
+            <a class="license-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          </p>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="pill-row justify-content-md-end">
+            <a class="pill pill-footer" href="#" aria-disabled="true" title="YouTube Music"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+            <a class="pill pill-footer" href="#" aria-disabled="true" title="Spotify"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify</a>
+            <a class="pill pill-footer" href="#" aria-disabled="true" title="Apple Podcasts"><i class="fa-brands fa-apple" aria-hidden="true"></i> Apple</a>
+            <a class="pill pill-footer-outline" href="https://nathangibson.github.io/neighbor-abraham/feed.xml" title="Generic feed"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

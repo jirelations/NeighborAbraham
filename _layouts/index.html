@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{% assign episodes = site.episodes | sort: 'date' | reverse %}
+{% assign latest = episodes.first %}
+
+<header class="hero">
+  {% include navbar.html %}
+  <div class="hero-art" aria-hidden="true">
+    <img class="img-fluid" src="{{ '/assets/img/door-motif-hero.svg' | relative_url }}" alt="">
+  </div>
+  <div class="hero-inner px-3">
+    <p class="hero-eyebrow">An interview podcast</p>
+    <h1 class="hero-title">{{ site.data.channel.title | default: site.title }}</h1>
+    <p class="hero-tagline">{{ site.tagline }}</p>
+    {% if latest and latest.audio_url %}
+    <button class="btn-play-hero" type="button" data-play-latest aria-label="Play the latest episode">
+      <span class="play-triangle" aria-hidden="true"></span>
+    </button>
+    <p class="hero-play-caption">Play the latest episode</p>
+    {% endif %}
+  </div>
+</header>
+
+<main class="container-xl px-3 px-lg-4">
+  {% if latest %}
+    {% include latest-episode-card.html %}
+  {% else %}
+  <section id="latest-episode" class="season-note p-4 p-sm-5">
+    <p class="season-note-title">Season 1 is in production</p>
+    <p>The first episodes will appear here — and in your podcast app — as soon as they ship.</p>
+  </section>
+  {% endif %}
+
+  {% include subscribe-pills.html %}
+  {% include season-blocks.html %}
+</main>
+
+{% if latest and latest.audio_url %}
+<audio id="na-latest-audio" preload="none" src="{{ latest.audio_url }}"></audio>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var audio = document.getElementById('na-latest-audio');
+  if (!audio) return;
+  document.querySelectorAll('[data-play-latest]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (audio.paused) { audio.play(); } else { audio.pause(); }
+    });
+  });
+});
+</script>
+{% endif %}

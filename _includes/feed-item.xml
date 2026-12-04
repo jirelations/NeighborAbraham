@@ -1,0 +1,56 @@
+{%- comment -%}
+  Item body for the podcast RSS feed. Rendered once per episode from feed.xml.
+  Keep every required Apple Podcasts tag here: title, enclosure (url/length/type),
+  guid, pubDate, description, itunes:duration, itunes:explicit,
+  itunes:episodeType, plus Podcasting 2.0 season/episode/guid/license/person.
+  Optional podcast:transcript / podcast:chapters are emitted ONLY when the
+  front matter has a URL — never as empty attributes.
+{%- endcomment -%}
+{%- assign ep = include.ep -%}
+{%- assign ep_guid = ep.guid | default: "neighbor-abraham-" | append: ep.slug -%}
+{%- assign ep_summary = ep.summary | default: ep.subtitle -%}
+    <item>
+      <title>{{ ep.title | xml_escape }}</title>
+      <link>{{ ep.url | absolute_url }}</link>
+      <guid isPermaLink="false">{{ ep_guid | xml_escape }}</guid>
+      <pubDate>{{ ep.date | date_to_rfc822 }}</pubDate>
+      <author>{{ site.data.channel.itunes_author | xml_escape }}</author>
+      <description>{{ ep_summary | xml_escape }}</description>
+{%- if ep.description and ep.description != "" %}
+      <content:encoded><![CDATA[{{ ep.description | markdownify }}]]></content:encoded>
+{%- endif %}
+      <enclosure url="{{ ep.audio_url | xml_escape }}" length="{{ ep.audio_bytes | default: 0 }}" type="{{ ep.audio_mime | default: 'audio/mpeg' }}"/>
+      <itunes:title>{{ ep.title | xml_escape }}</itunes:title>
+      <itunes:subtitle>{{ ep.subtitle | xml_escape }}</itunes:subtitle>
+      <itunes:summary>{{ ep_summary | xml_escape }}</itunes:summary>
+{%- if ep.duration %}
+      <itunes:duration>{{ ep.duration | xml_escape }}</itunes:duration>
+{%- endif %}
+      <itunes:episodeType>{{ ep.episode_type | default: 'full' | xml_escape }}</itunes:episodeType>
+      <itunes:explicit>{% if ep.explicit %}true{% else %}false{% endif %}</itunes:explicit>
+{%- if ep.artwork and ep.artwork != "" %}
+      <itunes:image href="{% if ep.artwork contains 'http' %}{{ ep.artwork }}{% else %}{{ ep.artwork | absolute_url }}{% endif %}"/>
+{%- endif %}
+{%- if ep.season %}
+      <itunes:season>{{ ep.season }}</itunes:season>
+      <podcast:season>{{ ep.season }}</podcast:season>
+{%- endif %}
+{%- if ep.episode %}
+      <itunes:episode>{{ ep.episode }}</itunes:episode>
+      <podcast:episode>{{ ep.episode }}</podcast:episode>
+{%- endif %}
+      <podcast:guid>{{ ep.podcast_guid }}</podcast:guid>
+{%- if ep.transcript_url and ep.transcript_url != "" %}
+      <podcast:transcript url="{{ ep.transcript_url }}" type="text/vtt"/>
+{%- endif %}
+{%- if ep.chapters_url and ep.chapters_url != "" %}
+      <podcast:chapters url="{{ ep.chapters_url }}" type="application/json"/>
+{%- endif %}
+      <podcast:license>{{ site.data.channel.creativecommons_license }}</podcast:license>
+{%- for host in site.data.channel.hosts %}
+      <podcast:person role="host">{{ host | xml_escape }}</podcast:person>
+{%- endfor %}
+{%- if ep.guest_name and ep.guest_name != "" %}
+      <podcast:person role="guest">{{ ep.guest_name | xml_escape }}</podcast:person>
+{%- endif %}
+    </item>

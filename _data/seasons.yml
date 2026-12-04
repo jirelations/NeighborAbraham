@@ -1,0 +1,6 @@
+# Season metadata for the homepage season blocks.
+# `tone` maps to a CSS class: season-tone-<tone> (blue | accent).
+
+- number: 1
+  title: "When talk saves lives"
+  tone: "blue"

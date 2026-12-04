@@ -1,0 +1,40 @@
+{% comment %}
+  Renders one coloured block per season in _data/seasons.yml, each with a large
+  header and the complete episode grid for that season. Seasons are ordered
+  newest number first; a season with no episodes is skipped.
+{% endcomment %}
+{%- assign seasons = site.data.seasons | sort: "number" | reverse -%}
+{% for season in seasons %}
+{%- assign season_eps = site.episodes | where: "season", season.number | sort: "date" | reverse -%}
+{% if season_eps.size > 0 %}<section id="season-{{ season.number }}" class="season-block season-tone-{{ season.tone | default: 'blue' }}">
+  <header class="season-header">
+    <p class="season-kicker">Season {{ season.number }}</p>
+    <h2 class="season-title">{{ season.title }}</h2>
+    <p class="season-meta">{{ season_eps.size }} episode{% if season_eps.size != 1 %}s{% endif %}</p>
+  </header>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for ep in season_eps %}
+    {%- assign cover = ep.artwork | default: ep.image | default: '/assets/img/cover-dark.svg' -%}
+    <div class="col">
+      <a class="episode-card" href="{{ ep.url | relative_url }}">
+        <img class="cover-art" src="{% if cover contains 'http' %}{{ cover }}{% else %}{{ cover | relative_url }}{% endif %}" alt="Cover art: {{ ep.title | escape }}">
+        <div class="episode-body">
+          <h3 class="episode-title">{{ ep.title }}</h3>
+          <p class="episode-desc clamp-2">{{ ep.subtitle | default: ep.excerpt | strip_html }}</p>
+          {%- if ep.duration -%}
+            {%- assign dparts = ep.duration | split: ":" -%}
+            {%- if dparts.size == 3 -%}
+              {%- assign dmin = dparts[0] | times: 60 | plus: dparts[1] -%}
+            {%- else -%}
+              {%- assign dmin = dparts[0] -%}
+            {%- endif -%}
+          {%- endif -%}
+          <p class="episode-meta">{% if ep.season and ep.episode %}S{{ ep.season }}E{{ ep.episode }} · {% endif %}{{ ep.date | date: "%b %-d, %Y" }}{% if ep.duration %} · {{ dmin }} min{% endif %}</p>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endfor %}

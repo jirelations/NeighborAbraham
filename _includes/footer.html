@@ -1,0 +1,20 @@
+<footer class="site-footer">
+  <div class="container-xl px-3 px-lg-4">
+    <div class="row g-4 align-items-center">
+      <div class="col-12 col-md-6">
+        <p class="footer-title mb-1">{{ site.data.channel.title | default: site.title }}</p>
+        <p class="mb-0 small">© 2026 Nathan P. Gibson and contributors · Licensed
+          <a class="license-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="pill-row justify-content-md-end">
+          <span class="pill pill-footer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</span>
+          <span class="pill pill-footer"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify</span>
+          <span class="pill pill-footer"><i class="fa-brands fa-apple" aria-hidden="true"></i> Apple</span>
+          <a class="pill pill-footer-outline" href="{{ '/feed.xml' | absolute_url }}"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

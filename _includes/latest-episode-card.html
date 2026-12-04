@@ -1,0 +1,16 @@
+{% assign episodes = site.episodes | sort: 'date' | reverse %}
+{% assign latest = episodes.first %}
+{% if latest %}
+{%- assign cover = latest.artwork | default: latest.image | default: '/assets/img/cover-dark.svg' -%}
+<section id="latest-episode" class="latest-card p-3 p-sm-4">
+  <a class="latest-card-link" href="{{ latest.url | relative_url }}">
+    <img class="latest-cover" src="{% if cover contains 'http' %}{{ cover }}{% else %}{{ cover | relative_url }}{% endif %}" alt="">
+    <div class="flex-grow-1 min-w-0">
+      <p class="latest-label">Latest episode</p>
+      <h2 class="latest-title">{% if latest.season and latest.episode %}S{{ latest.season }}E{{ latest.episode }} · {% endif %}{{ latest.title }}</h2>
+      <p class="latest-desc clamp-2">{{ latest.subtitle | default: latest.excerpt | strip_html }}</p>
+    </div>
+    <span class="btn-play-sm" aria-hidden="true"><span class="play-triangle-sm"></span></span>
+  </a>
+</section>
+{% endif %}

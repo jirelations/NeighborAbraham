@@ -1,0 +1,18 @@
+{% if page.transcript_url %}
+<p>
+  <a class="button" href="{{ page.transcript_url }}" download>Open the full transcript</a>
+</p>
+<details>
+  <summary>Read the transcript on this page</summary>
+  <p class="note">
+    The transcript is a plain WebVTT file. To read it here in full, open the
+    link above. An inline, accessible version appears below for screen readers
+    once the episode ships.
+  </p>
+  {% if page.transcript_inline %}
+    <div class="transcript">{{ page.transcript_inline }}</div>
+  {% endif %}
+</details>
+{% else %}
+<p class="note">A transcript will be published with the episode.</p>
+{% endif %}

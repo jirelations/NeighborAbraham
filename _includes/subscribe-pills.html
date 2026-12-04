@@ -1,0 +1,23 @@
+<section id="subscribe" class="text-center py-5">
+  <h2 class="section-heading mb-1">Listen wherever you go</h2>
+  <p class="muted-2 mb-4">Pick your favourite app — new episodes appear automatically</p>
+  <div class="pill-row">
+    {% for p in site.data.subscribe %}
+      {% assign cls = 'pill-outline' %}
+      {% if p.style == 'accent' %}{% assign cls = 'pill-accent' %}{% elsif p.style == 'blue' %}{% assign cls = 'pill-blue' %}{% endif %}
+      {% if p.feed %}
+      <a class="pill {{ cls }}" href="{{ '/feed.xml' | absolute_url }}"{% if p.title %} title="{{ p.title }}"{% endif %}>
+        <i class="{{ p.icon }}" aria-hidden="true"></i> {{ p.name }}
+      </a>
+      {% elsif p.url %}
+      <a class="pill {{ cls }}" href="{{ p.url }}"{% if p.title %} title="{{ p.title }}"{% endif %}>
+        <i class="{{ p.icon }}" aria-hidden="true"></i> {{ p.name }}
+      </a>
+      {% else %}
+      <span class="pill {{ cls }}" aria-disabled="true"{% if p.title %} title="{{ p.title }}"{% endif %}>
+        <i class="{{ p.icon }}" aria-hidden="true"></i> {{ p.name }}
+      </span>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

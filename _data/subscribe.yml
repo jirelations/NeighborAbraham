@@ -1,0 +1,40 @@
+# Subscribe platforms, in the publication plan's popularity order (§3):
+# YouTube/YouTube Music → Spotify → Apple Podcasts → Amazon Music → iHeartRadio → RSS.
+# `url` empty = chip is shown disabled until the one-time registration lands.
+# `feed: true` marks the chip that always points at this site's own feed.
+
+- name: YouTube Music
+  icon: fa-brands fa-youtube
+  style: accent
+  url: ""
+  title: YouTube Music — most-used podcast platform
+
+- name: Spotify
+  icon: fa-brands fa-spotify
+  style: blue
+  url: ""
+  title: Spotify
+
+- name: Apple Podcasts
+  icon: fa-brands fa-apple
+  style: outline
+  url: ""
+  title: Apple Podcasts — also feeds most smaller apps
+
+- name: Amazon Music
+  icon: fa-brands fa-amazon
+  style: outline
+  url: ""
+  title: Amazon Music & Audible
+
+- name: iHeartRadio
+  icon: fa-solid fa-radio
+  style: outline
+  url: ""
+  title: iHeartRadio
+
+- name: RSS feed
+  icon: fa-solid fa-rss
+  style: outline
+  feed: true
+  title: Generic feed — works in every podcast app

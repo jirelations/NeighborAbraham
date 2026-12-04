@@ -1,0 +1,29 @@
+{% if page.credits or page.license %}
+<section class="section licence" aria-labelledby="licence">
+  <h2 id="licence">Credits and license</h2>
+
+  <dl class="credits">
+    {% if page.credits.hosts %}
+      <dt>Hosts</dt><dd>{{ page.credits.hosts | join: ", " }}</dd>
+    {% endif %}
+    {% if page.credits.producer %}
+      <dt>Producer</dt><dd>{{ page.credits.producer }}</dd>
+    {% endif %}
+    {% if page.credits.editor %}
+      <dt>Editor</dt><dd>{{ page.credits.editor }}</dd>
+    {% endif %}
+    {% if page.credits.music %}
+      <dt>Music</dt><dd>{{ page.credits.music }}</dd>
+    {% endif %}
+  </dl>
+
+  <p class="license-line">
+    {{ page.license_line | default: "© 2026 Nathan P. Gibson and contributors. Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)." }}
+  </p>
+  <p class="license-reuse">
+    Reuse: <em>“{{ page.title }}”, Neighbor Abraham, CC BY 4.0</em>
+    — you may share and adapt it with attribution. See the
+    <a href="{{ '/license' | relative_url }}">license page</a>.
+  </p>
+</section>
+{% endif %}

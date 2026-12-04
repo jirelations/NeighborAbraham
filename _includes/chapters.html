@@ -1,0 +1,13 @@
+{% assign chapters = include.chapters %}
+{% if chapters %}
+<ol class="chapters">
+  {% for c in chapters %}
+    <li>
+      <time>{{ c.start }}</time>
+      {% if c.link %}<a href="{{ c.link }}">{{ c.title }}</a>{% else %}<span>{{ c.title }}</span>{% endif %}
+    </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="note">No chapter marks for this episode yet.</p>
+{% endif %}

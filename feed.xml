@@ -1,0 +1,55 @@
+---
+# feed.xml is a Jekyll Liquid template — there is no Python feed generator.
+# The front matter block (this `---`) is required so Jekyll renders the Liquid
+# below instead of copying the file verbatim. Channel fields come from
+# _data/channel.yml; items come from every _episodes/*.md through the
+# `episodes` collection. Per-item markup lives in _includes/feed-item.xml.
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:podcast="https://podcastindex.org/namespace/1.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:creativeCommons="http://backend.userland.com/creativeCommonsRssModule">
+  <channel>
+    <title>{{ site.data.channel.title | xml_escape }}</title>
+    <link>{{ site.data.channel.link }}</link>
+    <description>{{ site.data.channel.description | xml_escape }}</description>
+    <language>{{ site.data.channel.language }}</language>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+    <copyright>{{ site.data.channel.copyright | xml_escape }}</copyright>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <generator>Jekyll / Neighbor Abraham</generator>
+    <itunes:title>{{ site.data.channel.title | xml_escape }}</itunes:title>
+    <itunes:author>{{ site.data.channel.itunes_author | xml_escape }}</itunes:author>
+    <itunes:summary>{{ site.data.channel.description | xml_escape }}</itunes:summary>
+    <itunes:subtitle>{{ site.data.channel.description | strip_html | truncate: 200 | xml_escape }}</itunes:subtitle>
+    <itunes:owner>
+      <itunes:name>{{ site.data.channel.itunes_owner.name | xml_escape }}</itunes:name>
+      <itunes:email>{{ site.data.channel.itunes_owner.email }}</itunes:email>
+    </itunes:owner>
+    <itunes:image href="{{ site.data.channel.itunes_image.href }}"/>
+    <itunes:category text="{{ site.data.channel.itunes_category.text | xml_escape }}">
+      {%- if site.data.channel.itunes_category.subcategory %}
+      <itunes:category text="{{ site.data.channel.itunes_category.subcategory | xml_escape }}"/>
+      {%- endif %}
+    </itunes:category>
+    <itunes:explicit>{{ site.data.channel.itunes_explicit | default: false }}</itunes:explicit>
+    <itunes:type>{{ site.data.channel.itunes_type | xml_escape }}</itunes:type>
+    <creativeCommons:license>{{ site.data.channel.creativecommons_license }}</creativeCommons:license>
+    <podcast:guid>{{ site.data.channel.podcast_guid }}</podcast:guid>
+    <image>
+      <url>{{ site.data.channel.itunes_image.href }}</url>
+      <title>{{ site.data.channel.title | xml_escape }}</title>
+      <link>{{ site.data.channel.link }}</link>
+    </image>
+
+{% assign episodes = site.episodes | sort: 'date' %}
+{% for ep in episodes %}
+    {% include feed-item.xml ep=ep %}
+{% endfor %}
+  </channel>
+</rss>
